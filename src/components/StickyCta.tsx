@@ -1,4 +1,11 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 export default function StickyCta() {
+  const pathname = usePathname();
+  // ギフトページでは予約バーを出さない
+  if (pathname?.startsWith("/gift")) return null;
   return (
     <div
       className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-sm border-t border-[#d6c6b5]/40 shadow-[0_-2px_10px_rgba(0,0,0,0.06)]"
