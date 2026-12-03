@@ -23,6 +23,11 @@ const SAMPLE: Gift = {
   no: "LN-2026-000",
 };
 
+// 短縮URL用のプラン一覧（IDで指定する）
+const PLANS: Record<number, { plan: string; menu: string }> = {
+  1: { plan: "ソフウェーブ 全顔", menu: "ソフウェーブ 全顔（表面麻酔つき）" },
+};
+
 const LINE_URL = "https://lin.ee/teAI9dY";
 const clip = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
 
@@ -32,6 +37,20 @@ function decode(param: string): Gift | null {
     const bin = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
     const json = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
     const o = JSON.parse(json);
+    // 短縮形：[お相手, メッセージ, 管理番号, プランID, 贈り主, 有効期限]
+    if (Array.isArray(o)) {
+      const preset = PLANS[Number(o[3])];
+      if (!preset) return null;
+      return {
+        to: clip(o[0], 40),
+        msg: clip(o[1], 600),
+        no: clip(o[2], 40),
+        plan: preset.plan,
+        menu: preset.menu,
+        from: clip(o[4], 40),
+        exp: clip(o[5], 40),
+      };
+    }
     return {
       to: clip(o.to, 40),
       plan: clip(o.plan, 80),
