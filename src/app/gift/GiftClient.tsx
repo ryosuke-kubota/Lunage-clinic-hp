@@ -105,7 +105,7 @@ export default function GiftClient() {
     if (stage === "opened") outro.current?.play().catch(() => {});
   }, [stage]);
 
-  const vid = "absolute inset-0 h-full w-full object-cover transition-opacity duration-1000";
+  const vid = "absolute inset-0 h-full w-full object-cover transition-opacity duration-[1800ms] ease-in-out";
 
   return (
     <main className="relative min-h-[100svh] overflow-hidden bg-[#3b0a14] text-[#f8f1e4]">
@@ -120,6 +120,10 @@ export default function GiftClient() {
         playsInline
         preload="auto"
         aria-hidden
+        onTimeUpdate={(e) => {
+          // リボンが解けきったら、終わりを待たずに重ねてなめらかに切り替える
+          if (e.currentTarget.currentTime >= 4.6) setStage("opened");
+        }}
         onEnded={() => setStage("opened")}
       />
       <video ref={outro} className={`${vid} ${stage === "opened" ? "opacity-100" : "opacity-0"}`} src="/gift/outro.mp4" poster="/gift/outro.jpg" muted playsInline preload="auto" aria-hidden />
@@ -199,7 +203,7 @@ export default function GiftClient() {
         </section>
       )}
 
-      <style>{`@keyframes giftfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.gift-fade{animation:giftfade 1.2s ease 1.5s both}@media (prefers-reduced-motion:reduce){.gift-fade{animation:none}}`}</style>
+      <style>{`@keyframes giftfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.gift-fade{animation:giftfade 1.4s ease 2s both}@media (prefers-reduced-motion:reduce){.gift-fade{animation:none}}`}</style>
     </main>
   );
 }
