@@ -150,10 +150,12 @@ export default function GiftClient() {
             {gift.from && <p className="mt-3 text-right font-shippori text-sm">{gift.from}</p>}
 
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#d8bd86]/60 pt-5 text-left font-shippori text-sm">
-              <div>
-                <p className="text-xs tracking-widest text-[#a3803f]">有効期限</p>
-                <p className="mt-1">{gift.exp}</p>
-              </div>
+              {gift.exp && (
+                <div>
+                  <p className="text-xs tracking-widest text-[#a3803f]">有効期限</p>
+                  <p className="mt-1">{gift.exp}</p>
+                </div>
+              )}
               <div>
                 <p className="text-xs tracking-widest text-[#a3803f]">管理番号</p>
                 <p className="mt-1 break-all">{gift.no}</p>
