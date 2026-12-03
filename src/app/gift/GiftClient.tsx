@@ -147,7 +147,7 @@ export default function GiftClient() {
             <p className="mt-6 whitespace-pre-wrap rounded-lg bg-white/70 px-4 py-4 text-left font-shippori text-[15px] leading-[1.9]">
               {gift.msg}
             </p>
-            <p className="mt-3 text-right font-shippori text-sm">{gift.from}</p>
+            {gift.from && <p className="mt-3 text-right font-shippori text-sm">{gift.from}</p>}
 
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#d8bd86]/60 pt-5 text-left font-shippori text-sm">
               <div>
